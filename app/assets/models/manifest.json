@@ -1,0 +1,10 @@
+{
+  "diabetes": {
+    "file": "diabetes.json",
+    "size_kb": 3862.8
+  },
+  "heart": {
+    "file": "heart.json",
+    "size_kb": 2.3
+  }
+}

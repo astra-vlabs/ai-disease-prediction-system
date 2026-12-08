@@ -1,0 +1,11 @@
+fastapi
+imbalanced-learn
+joblib
+numpy
+pandas
+pydantic
+python-multipart
+requests
+scikit-learn
+starlette
+uvicorn

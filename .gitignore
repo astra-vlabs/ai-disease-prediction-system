@@ -1,0 +1,87 @@
+﻿# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Model artefacts & data (regenerable via ml/ scripts)
+ml/models/*.joblib
+api/aidp.sqlite3
+
+# model-training/ generated outputs (regenerable â€” see model-training/README.md)
+model-training/ml/models/*.joblib
+model-training/dist/
+
+# Flutter
+app/.dart_tool/
+app/build/
+app/.flutter-plugins
+app/.flutter-plugins-dependencies
+app/ephemeral/
+**/Flutter/ephemeral/
+*.log
+
+# Android signing secrets â€” never commit
+app/android/key.properties
+*.jks
+*.keystore
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# >>> AstraMinds safety block (do not remove) >>>
+# AI-agent instruction files and local tooling are never published
+CLAUDE.md
+.claude/
+# Secrets and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.jks
+*.keystore
+*.p12
+*.pfx
+key.properties
+secrets.h
+# Runtime data, databases, logs, backups
+*.db
+*.sqlite
+*.sqlite3
+*.log
+*.bak
+*.dump
+instance/
+storage/
+logs/
+.run/
+.runtime/
+.launcher/
+.tuckpay/
+# Dependencies and build output
+node_modules/
+vendor/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.dart_tool/
+.gradle/
+.pio/
+build/
+dist/
+release/
+*.apk
+*.aab
+*.exe
+*.msi
+# Editor / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+# <<< AstraMinds safety block <<<

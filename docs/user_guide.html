@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AI-DP — System Guide</title>
+<style>
+  :root{
+    --rausch:#FF385C; --ink:#222; --body:#3f3f3f; --muted:#6a6a6a;
+    --line:#e2e2e2; --soft:#f7f7f7; --low:#1f9e6e; --mod:#e8963a; --high:#e0122e;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-print-color-adjust:exact; print-color-adjust:exact;}
+  body{font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--body);
+       font-size:12pt; line-height:1.55; margin:0;}
+  h1,h2,h3{color:var(--ink); line-height:1.2; font-weight:700;}
+  h1{font-size:26pt;} h2{font-size:18pt; margin:0 0 8px;}
+  h3{font-size:13.5pt; margin:18px 0 4px;}
+  p{margin:0 0 10px;}
+  ul,ol{margin:0 0 12px; padding-left:22px;} li{margin:4px 0;}
+  strong{color:var(--ink);}
+  a{color:var(--rausch); text-decoration:none;}
+
+  /* Page structure */
+  .page{padding:64px 60px; page-break-after:always;}
+  .page:last-child{page-break-after:auto;}
+  @page{size:A4; margin:0;}
+
+  /* Cover */
+  .cover{height:100vh; display:flex; flex-direction:column; justify-content:center;
+         align-items:flex-start; padding:0 70px; page-break-after:always;}
+  .logo{width:74px;height:74px;border-radius:20px;background:var(--rausch);
+        display:flex;align-items:center;justify-content:center;margin-bottom:28px;}
+  .logo svg{width:40px;height:40px;}
+  .cover h1{margin:0 0 6px;} .cover .sub{font-size:14pt;color:var(--muted);margin-bottom:40px;}
+  .cover .meta{font-size:11pt;color:var(--muted);border-top:1px solid var(--line);padding-top:16px;width:100%;}
+  .tag{display:inline-block;background:#fff0f3;color:var(--rausch);font-weight:600;
+       font-size:10pt;padding:4px 12px;border-radius:999px;margin-bottom:18px;}
+
+  /* Section header band */
+  .band{border-left:4px solid var(--rausch); padding-left:14px; margin:0 0 18px;}
+  .band .k{font-size:9.5pt;letter-spacing:.14em;text-transform:uppercase;color:var(--rausch);font-weight:700;}
+
+  /* Callout / note */
+  .note{background:var(--soft);border:1px solid var(--line);border-radius:10px;
+        padding:14px 16px;margin:14px 0;}
+  .note.warn{background:#fff7f8;border-color:#f6d3d9;}
+  .note .t{font-weight:700;color:var(--ink);margin-bottom:4px;}
+
+  /* Cards grid */
+  .grid{display:flex;flex-wrap:wrap;gap:12px;margin:6px 0 4px;}
+  .card{flex:1 1 45%;border:1px solid var(--line);border-radius:10px;padding:14px 16px;}
+  .card h3{margin:0 0 4px;}
+  .card p{margin:0;font-size:11pt;color:var(--body);}
+  .card .ico{font-size:16pt;margin-bottom:6px;}
+
+  /* Workflow flow */
+  .flow{display:flex;align-items:stretch;gap:0;flex-wrap:wrap;margin:16px 0;}
+  .step{flex:1;min-width:120px;border:1px solid var(--line);border-radius:10px;
+        padding:12px;text-align:center;background:#fff;}
+  .step .n{width:24px;height:24px;border-radius:999px;background:var(--rausch);color:#fff;
+           font-weight:700;font-size:10pt;display:flex;align-items:center;justify-content:center;margin:0 auto 8px;}
+  .step .lbl{font-weight:700;color:var(--ink);font-size:10.5pt;}
+  .step .d{font-size:9.5pt;color:var(--muted);margin-top:2px;}
+  .arrow{display:flex;align-items:center;justify-content:center;color:var(--rausch);
+         font-size:18pt;padding:0 4px;}
+
+  /* Vertical flow */
+  .vflow{margin:14px 0;}
+  .vrow{display:flex;gap:14px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed var(--line);}
+  .vrow:last-child{border-bottom:none;}
+  .vrow .n{flex:0 0 28px;height:28px;border-radius:999px;background:var(--ink);color:#fff;
+           font-weight:700;display:flex;align-items:center;justify-content:center;font-size:11pt;}
+  .vrow .c h3{margin:0 0 2px;} .vrow .c p{margin:0;font-size:11pt;}
+
+  /* Risk chips */
+  .chip{display:inline-block;padding:3px 12px;border-radius:999px;font-weight:600;font-size:10pt;}
+  .chip.low{background:#e7f6ef;color:var(--low);}
+  .chip.mod{background:#fdf1e3;color:var(--mod);}
+  .chip.high{background:#fdeaed;color:var(--high);}
+
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:11pt;}
+  th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top;}
+  th{background:var(--soft);color:var(--ink);font-weight:700;}
+
+  .toc a{color:var(--ink);}
+  .toc .row{display:flex;justify-content:space-between;border-bottom:1px dotted var(--line);
+            padding:8px 0;font-size:12pt;}
+  .toc .row b{color:var(--muted);font-weight:400;}
+
+  .foot{position:running(footer);}
+  .small{font-size:10pt;color:var(--muted);}
+  .divider{height:1px;background:var(--line);margin:18px 0;}
+  .kbd{background:#efefef;border:1px solid #ddd;border-radius:5px;padding:1px 7px;font-family:Consolas,monospace;font-size:10pt;}
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<section class="cover">
+  <div class="logo">
+    <svg viewBox="0 0 24 24" fill="#fff"><path d="M12 21s-7-4.35-9.5-8.5C1 9 3 6 6 6c2 0 3 1 3 1 .8-1.2 2.4-2 4-2 3 0 4.5 3 3 6.5C19 16.65 12 21 12 21z"/></svg>
+  </div>
+  <span class="tag">Plain-language guide</span>
+  <h1>AI-DP System Guide</h1>
+  <div class="sub">Early screening for diabetes &amp; heart disease — how it works and how to use it</div>
+  <div class="meta">
+    A guide for clinic staff, managers and patients — no technical background needed.<br>
+    AI-DP · Version 1.0 · Prepared for Telone
+  </div>
+</section>
+
+<!-- ============ CONTENTS ============ -->
+<section class="page">
+  <div class="band"><div class="k">Contents</div></div>
+  <h2>What's inside</h2>
+  <div class="toc">
+    <div class="row"><a>1 · What this system is</a><b>3</b></div>
+    <div class="row"><a>2 · Who uses it</a><b>3</b></div>
+    <div class="row"><a>3 · What it does, in one picture</a><b>4</b></div>
+    <div class="row"><a>4 · The main features explained</a><b>5</b></div>
+    <div class="row"><a>5 · The full journey, start to finish</a><b>7</b></div>
+    <div class="row"><a>6 · How to run the system (step by step)</a><b>8</b></div>
+    <div class="row"><a>7 · Troubleshooting</a><b>10</b></div>
+    <div class="row"><a>8 · Technical overview (for IT staff)</a><b>11</b></div>
+  </div>
+
+  <div class="note">
+    <div class="t">In one sentence</div>
+    AI-DP looks at a person's basic health details and gives an easy-to-read
+    estimate of their risk of <strong>diabetes</strong> or <strong>heart disease</strong>,
+    so a health worker can act early. It advises — the health worker always decides.
+  </div>
+</section>
+
+<!-- ============ 1 & 2 ============ -->
+<section class="page">
+  <div class="band"><div class="k">Section 1</div></div>
+  <h2>What this system is</h2>
+  <p>AI-DP (the <strong>AI-based Disease Prediction</strong> system) is a helper tool for
+  clinics and health workers. A person's everyday health information — things like age,
+  weight, blood pressure and a few test values — is typed into the app. The app then
+  shows how likely that person is to be at risk of <strong>diabetes</strong> or
+  <strong>heart disease</strong>.</p>
+
+  <p>Think of it like a <strong>smoke detector</strong>. It doesn't put out fires, and it
+  isn't a doctor. It simply warns you early — "this needs attention" — so a trained person
+  can look closer and act before a small problem becomes a big one.</p>
+
+  <div class="note">
+    <div class="t">Important to remember</div>
+    AI-DP is a <strong>screening and support tool, not a diagnosis</strong>. Every result
+    is reviewed by a health worker, who makes the final decision. The system is designed
+    to flag risk earlier than a routine check-up might.
+  </div>
+
+  <h3>Why it's useful</h3>
+  <ul>
+    <li><strong>Catches risk early</strong> — before obvious symptoms appear.</li>
+    <li><strong>Fast</strong> — a result appears in about a second.</li>
+    <li><strong>Easy to read</strong> — risk is shown as Low, Moderate or High, not confusing numbers.</li>
+    <li><strong>Works almost anywhere</strong> — the basic risk check even works without internet.</li>
+  </ul>
+
+  <div class="band" style="margin-top:26px"><div class="k">Section 2</div></div>
+  <h2>Who uses it</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="ico">🩺</div>
+      <h3>Health practitioner</h3>
+      <p>The main user. Adds patients, runs risk checks, reads reports, and follows up on
+      anyone flagged as at risk.</p>
+    </div>
+    <div class="card">
+      <div class="ico">🧑‍💼</div>
+      <h3>Administrator</h3>
+      <p>Manages the staff accounts and keeps an eye on the activity log. Does not
+      usually run health checks.</p>
+    </div>
+    <div class="card">
+      <div class="ico">🧍</div>
+      <h3>Patient</h3>
+      <p>Can create their own account, do a self-check, and see their results. Their
+      report is automatically sent to the practitioner who registered them.</p>
+    </div>
+    <div class="card">
+      <div class="ico">🤖</div>
+      <h3>The assistant</h3>
+      <p>A built-in chat helper that answers health questions in plain language to
+      support the practitioner's thinking.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3 : big picture ============ -->
+<section class="page">
+  <div class="band"><div class="k">Section 3</div></div>
+  <h2>What it does, in one picture</h2>
+  <p>At its heart, the system does one simple thing: it turns <strong>health details</strong>
+  into an <strong>easy-to-understand risk report</strong>.</p>
+
+  <div class="flow">
+    <div class="step"><div class="n">1</div><div class="lbl">Enter details</div><div class="d">Age, weight, blood pressure, a few test values</div></div>
+    <div class="arrow">→</div>
+    <div class="step"><div class="n">2</div><div class="lbl">System checks</div><div class="d">Compares against patterns it has learned</div></div>
+    <div class="arrow">→</div>
+    <div class="step"><div class="n">3</div><div class="lbl">Risk report</div><div class="d">Low, Moderate or High, with reasons</div></div>
+    <div class="arrow">→</div>
+    <div class="step"><div class="n">4</div><div class="lbl">Action</div><div class="d">Health worker reviews &amp; decides</div></div>
+  </div>
+
+  <h3>How the risk is shown</h3>
+  <p>Instead of raw numbers, the result is a clear band:</p>
+  <p>
+    <span class="chip low">Low risk</span>&nbsp;&nbsp;
+    <span class="chip mod">Moderate risk</span>&nbsp;&nbsp;
+    <span class="chip high">High risk</span>
+  </p>
+  <p>Each report also lists the <strong>main reasons</strong> behind the result — for
+  example, "high blood sugar" or "family history" — so the health worker understands
+  <em>why</em> the system raised a flag, and can explain it to the patient.</p>
+
+  <h3>How the parts fit together</h3>
+  <p>The system has three friendly "parts" that work as a team:</p>
+  <table>
+    <tr><th>Part</th><th>Everyday comparison</th><th>What it does</th></tr>
+    <tr><td><strong>The app</strong></td><td>The front desk</td><td>Where staff and patients type in details and read results. The part people actually see and use.</td></tr>
+    <tr><td><strong>The brain</strong></td><td>An experienced nurse's intuition</td><td>Has "studied" thousands of past cases and spots risk patterns. It gives the risk estimate.</td></tr>
+    <tr><td><strong>The record book</strong></td><td>The filing cabinet</td><td>Safely stores patients, past checks and accounts, so history is never lost.</td></tr>
+  </table>
+  <div class="note">
+    <div class="t">Good to know</div>
+    The "brain" is built into the app itself, so a basic risk check still works even when
+    the internet or the central record book is unavailable.
+  </div>
+</section>
+
+<!-- ============ 4 : features ============ -->
+<section class="page">
+  <div class="band"><div class="k">Section 4</div></div>
+  <h2>The main features explained</h2>
+  <p>Here is what each part of the app is for, in plain terms.</p>
+
+  <div class="vflow">
+    <div class="vrow"><div class="n">🏠</div><div class="c">
+      <h3>Home / Dashboard</h3>
+      <p>Your starting screen. Shows a quick summary — how many patients, how many checks
+      done, how many flagged high-risk — and a big button to start a new check.</p></div></div>
+
+    <div class="vrow"><div class="n">👥</div><div class="c">
+      <h3>Patients</h3>
+      <p>A list of everyone registered at your clinic. You can add a new patient, search
+      for someone, and open their record to see their history.</p></div></div>
+
+    <div class="vrow"><div class="n">📝</div><div class="c">
+      <h3>New assessment (risk check)</h3>
+      <p>A simple form to enter a patient's details. The form checks your entries as you go
+      (for example, warning if a value looks out of range), and you can save a half-finished
+      check and come back to it later.</p></div></div>
+
+    <div class="vrow"><div class="n">📊</div><div class="c">
+      <h3>Risk report</h3>
+      <p>The result screen. Shows the risk level on an easy dial, the main reasons behind
+      it, and a short plain-language recommendation. It can be saved or shared as a PDF.</p></div></div>
+
+    <div class="vrow"><div class="n">📈</div><div class="c">
+      <h3>Patient history</h3>
+      <p>Shows how a person's risk has changed over time on a simple trend line — useful for
+      seeing whether things are improving or getting worse across visits.</p></div></div>
+
+    <div class="vrow"><div class="n">📥</div><div class="c">
+      <h3>Reports inbox</h3>
+      <p>When a patient does a self-check, their report automatically appears here for the
+      practitioner who registered them — so nothing is missed.</p></div></div>
+
+    <div class="vrow"><div class="n">🤖</div><div class="c">
+      <h3>Assistant (chat)</h3>
+      <p>A chat helper for health questions. Ask it about symptoms or next steps and it
+      replies in short, plain language. Conversations are saved so you can return to them.</p></div></div>
+
+    <div class="vrow"><div class="n">⚙️</div><div class="c">
+      <h3>Settings &amp; admin</h3>
+      <p>Where an administrator adds or removes staff accounts and reviews the activity log.
+      There is also a <strong>Server settings</strong> screen to tell the app where the
+      central record book lives (explained in the run guide).</p></div></div>
+  </div>
+</section>
+
+<!-- ============ 5 : full journey ============ -->
+<section class="page">
+  <div class="band"><div class="k">Section 5</div></div>
+  <h2>The full journey, start to finish</h2>
+  <p>Here is a complete example, from the moment a patient walks in to the moment they
+  leave with advice.</p>
+
+  <div class="vflow">
+    <div class="vrow"><div class="n">1</div><div class="c"><h3>Sign in</h3>
+      <p>The health worker opens the app and signs in with their username and password.</p></div></div>
+    <div class="vrow"><div class="n">2</div><div class="c"><h3>Find or add the patient</h3>
+      <p>They search for the patient. If it's a first visit, they add a new patient record
+      (name and a few basics).</p></div></div>
+    <div class="vrow"><div class="n">3</div><div class="c"><h3>Start a risk check</h3>
+      <p>They choose what to screen for — diabetes or heart disease — and fill in the simple
+      form with the patient's details.</p></div></div>
+    <div class="vrow"><div class="n">4</div><div class="c"><h3>Get the result</h3>
+      <p>In about a second, the risk report appears: a <span class="chip low">Low</span>,
+      <span class="chip mod">Moderate</span> or <span class="chip high">High</span> band,
+      the reasons behind it, and a recommendation.</p></div></div>
+    <div class="vrow"><div class="n">5</div><div class="c"><h3>Discuss and decide</h3>
+      <p>The health worker explains the result to the patient, uses their own judgement, and
+      decides on next steps — more tests, advice, or a follow-up visit.</p></div></div>
+    <div class="vrow"><div class="n">6</div><div class="c"><h3>Save &amp; share</h3>
+      <p>The report is saved to the patient's history. If needed, it's exported as a PDF to
+      share or keep.</p></div></div>
+    <div class="vrow"><div class="n">7</div><div class="c"><h3>Follow up over time</h3>
+      <p>On later visits, the patient's history shows whether their risk is going up or down,
+      helping guide care.</p></div></div>
+  </div>
+
+  <div class="note">
+    <div class="t">Patients can start this themselves</div>
+    A patient with their own account can do steps 3–4 as a self-check. Their report then
+    lands in their practitioner's inbox (step 5 onward), so the professional still reviews it.
+  </div>
+</section>
+
+<!-- ============ 6 : how to run ============ -->
+<section class="page">
+  <div class="band"><div class="k">Section 6</div></div>
+  <h2>How to run the system — step by step</h2>
+  <p>A simple walkthrough for a normal user or administrator.</p>
+
+  <h3>Step 1 — Open the system</h3>
+  <ul>
+    <li>On a phone: tap the <strong>AI-DP</strong> icon on the home screen.</li>
+    <li>On a computer: open the AI-DP web link in your browser.</li>
+  </ul>
+
+  <h3>Step 2 — Log in</h3>
+  <ul>
+    <li>Type your <strong>username</strong> and <strong>password</strong>, then tap <strong>Sign in</strong>.</li>
+    <li>Patients who don't have an account yet can tap <strong>"Register here"</strong> and choose their practitioner.</li>
+    <li>If the app says it cannot reach the server, see <em>Step 7</em> — you can still do risk checks offline.</li>
+  </ul>
+
+  <h3>Step 3 — Understand the dashboard</h3>
+  <p>After signing in you land on the <strong>Home/Dashboard</strong>. It shows:</p>
+  <ul>
+    <li>A quick summary of patients, checks done, and high-risk flags.</li>
+    <li>A large <strong>"New assessment"</strong> button to start a check.</li>
+    <li>Recent activity, so you can see what's happened lately.</li>
+  </ul>
+
+  <h3>Step 4 — Move around the main sections</h3>
+  <p>Use the bar at the bottom of the screen to switch between sections:</p>
+  <table>
+    <tr><th>Button</th><th>Takes you to</th></tr>
+    <tr><td>Home</td><td>The dashboard summary</td></tr>
+    <tr><td>Patients</td><td>Your list of patients</td></tr>
+    <tr><td>Reports</td><td>Results from your patients' self-checks</td></tr>
+    <tr><td>Assistant</td><td>The chat helper</td></tr>
+    <tr><td>Admin</td><td>Account management (administrators only)</td></tr>
+  </table>
+
+  <h3>Step 5 — Do the most common tasks</h3>
+  <p><strong>Run a risk check:</strong></p>
+  <ol>
+    <li>Tap <strong>New assessment</strong> (or open a patient and tap it there).</li>
+    <li>Pick the patient, then choose <strong>Diabetes</strong> or <strong>Heart disease</strong>.</li>
+    <li>Fill in the form and tap <strong>Run prediction</strong>.</li>
+    <li>Read the risk report; tap the share icon to save it as a PDF.</li>
+  </ol>
+  <p><strong>Add a new patient:</strong> go to <strong>Patients → New patient</strong>, enter
+  their name and details, and (optionally) create a login so they can self-check.</p>
+  <p><strong>Ask the assistant:</strong> open <strong>Assistant</strong>, tap
+  <strong>New chat</strong>, and type your question.</p>
+
+  <h3>Step 6 — Log out safely</h3>
+  <ul>
+    <li>Tap your <strong>profile picture</strong> (top of Home) — or the <strong>⋮</strong> menu for patients.</li>
+    <li>Choose <strong>Sign out</strong>.</li>
+    <li>Always sign out on a shared device so patient information stays private.</li>
+  </ul>
+</section>
+
+<!-- ============ 7 : troubleshooting ============ -->
+<section class="page">
+  <div class="band"><div class="k">Section 7</div></div>
+  <h2>Troubleshooting — if something doesn't work</h2>
+
+  <table>
+    <tr><th>Problem</th><th>What to try</th></tr>
+    <tr>
+      <td>"Cannot reach the server" when logging in</td>
+      <td>Tap <strong>Set server address</strong> (or the gear icon), enter the address given
+      by your IT person, tap <strong>Test connection</strong>, then <strong>Save</strong>.
+      You can also tap <strong>Continue offline</strong> to still do risk checks.</td>
+    </tr>
+    <tr>
+      <td>The assistant says it's unavailable</td>
+      <td>The chat needs internet. Check your connection. If it persists, tell your IT person —
+      the assistant service may be temporarily down. Risk checks still work without it.</td>
+    </tr>
+    <tr>
+      <td>A form won't submit</td>
+      <td>Look for red text under a field — a value may be missing or out of range. Fix it and
+      try again.</td>
+    </tr>
+    <tr>
+      <td>Wrong or lost password</td>
+      <td>Ask your administrator to reset it. Administrators manage all accounts.</td>
+    </tr>
+    <tr>
+      <td>App feels stuck</td>
+      <td>Close it fully and open it again. Your saved data is not lost.</td>
+    </tr>
+    <tr>
+      <td>On a phone, "server" won't connect at the clinic</td>
+      <td>Make sure the phone is on the <strong>same Wi-Fi</strong> as the clinic computer, and
+      that IT has shared the correct address. "localhost" will not work on a phone.</td>
+    </tr>
+  </table>
+
+  <div class="note warn">
+    <div class="t">Golden rule</div>
+    The system <strong>advises</strong>; the health worker <strong>decides</strong>. Never treat
+    a risk level as a final diagnosis — always apply professional judgement.
+  </div>
+
+  <div class="divider"></div>
+  <p class="small">End of the everyday user guide. The next page is a short technical overview
+  for IT staff and is not needed for daily use.</p>
+</section>
+
+<!-- ============ 8 : technical overview ============ -->
+<section class="page">
+  <div class="band"><div class="k">Section 8 · For IT staff</div></div>
+  <h2>Technical overview</h2>
+  <p class="small">This section is for the person who installs and maintains the system.
+  Everyday users can skip it.</p>
+
+  <h3>How it is built</h3>
+  <p>AI-DP has three layers that can each be updated without disturbing the others:</p>
+  <ul>
+    <li><strong>The app</strong> — a Flutter application (Android, web, Windows) that staff and
+    patients use. It renders the forms and reports and holds no medical logic of its own.</li>
+    <li><strong>The prediction model</strong> — trained machine-learning models (one per
+    condition) that turn inputs into a risk score plus the contributing factors.</li>
+    <li><strong>The server</strong> — a lightweight API that stores accounts, patients, results
+    and the activity log, and routes patients' self-check reports to their practitioner.</li>
+  </ul>
+
+  <h3>The model and how it was trained</h3>
+  <ul>
+    <li>Trained on established public datasets (Pima diabetes; UCI Cleveland heart disease).</li>
+    <li>Several model types were compared; the best per condition was chosen with a strong bias
+    toward <strong>recall</strong> — i.e. not missing genuinely at-risk patients.</li>
+    <li>Held-out performance: heart disease ≈ <strong>88.5%</strong> accuracy /
+    <strong>96.4%</strong> recall; diabetes ≈ <strong>85%</strong> recall (accuracy at the
+    dataset's realistic ceiling). Recall is deliberately protected above raw accuracy.</li>
+    <li>Training lives in its own <span class="kbd">model-training/</span> package whose outputs
+    can be reused without the server.</li>
+  </ul>
+
+  <h3>On-device prediction</h3>
+  <p>The trained model is exported and bundled inside the app, so risk checks run
+  <strong>on the device with no server needed</strong>. The bundled version reproduces the
+  original model's results exactly (verified automatically). The server is only needed for
+  accounts, storage, reports and the chat assistant.</p>
+
+  <h3>The chat assistant</h3>
+  <p>Chat messages are relayed through the server to an external language-model service. Keeping
+  this on the server means the access key is never shipped inside the app, and it avoids browser
+  restrictions. If the external service is down, risk checks are unaffected.</p>
+
+  <h3>Running the server</h3>
+  <ul>
+    <li>Start it so other devices can reach it (bind all network interfaces), then note the
+    computer's local network address (e.g. <span class="kbd">http://192.168.1.10:8000</span>).</li>
+    <li>In the app, open <strong>Server settings</strong>, enter that address,
+    <strong>Test connection</strong>, and <strong>Save</strong>. Phones must be on the same
+    network; "localhost" refers to the phone itself and will not work.</li>
+  </ul>
+
+  <h3>Security &amp; privacy</h3>
+  <ul>
+    <li>Every user signs in; access is limited by role (practitioner, administrator, patient).</li>
+    <li>Actions such as logins and result creation are recorded in an activity log.</li>
+    <li>Patient data is stored on the clinic's own server. For internet-facing use, put the
+    server behind a secure (HTTPS) connection.</li>
+  </ul>
+
+  <h3>Installing the app</h3>
+  <ul>
+    <li>Android: install the signed app file (APK) provided by IT. It keeps the same identity
+    across updates, so new versions install over the old one.</li>
+    <li>Web: open the provided link in a modern browser.</li>
+  </ul>
+
+  <div class="note">
+    <div class="t">Everyday users need none of the above</div>
+    Day-to-day, staff only sign in and use the buttons described in Section 6. This overview is
+    purely for whoever sets up and maintains the system.
+  </div>
+</section>
+
+</body>
+</html>

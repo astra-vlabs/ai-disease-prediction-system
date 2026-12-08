@@ -1,0 +1,14 @@
+{
+  "diabetes": {
+    "file": "diabetes.csv",
+    "rows": 768,
+    "synthetic": false,
+    "origin": "Pima Indians Diabetes (public mirror)"
+  },
+  "heart": {
+    "file": "heart.csv",
+    "rows": 303,
+    "synthetic": false,
+    "origin": "UCI Cleveland Heart Disease"
+  }
+}

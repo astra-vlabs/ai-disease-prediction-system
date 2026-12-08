@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Android 9+ (API 28) blocks cleartext HTTP by default. The AI-DP API is deployed
+  on a facility LAN over plain http:// (e.g. http://192.168.1.10:8000), and the
+  address is user-configurable at runtime, so we cannot pin an allowlist of domains.
+
+  Cleartext is therefore permitted. For an internet-facing deployment, put the API
+  behind TLS and set cleartextTrafficPermitted="false".
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

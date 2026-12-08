@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AI-DP — Defense Slides</title>
+<style>
+  :root{
+    --rausch:#FF385C; --ink:#1d1d1f; --body:#3f3f3f; --muted:#6a6a6a;
+    --line:#e4e4e7; --soft:#f7f7f8; --low:#1f9e6e; --mod:#e8963a; --high:#e0122e;
+    --deep:#2b0b16;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  body{font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--body);}
+  @page{size:13.333in 7.5in;margin:0;}
+
+  .slide{width:13.333in;height:7.5in;position:relative;overflow:hidden;
+         padding:0.75in 0.85in;page-break-after:always;background:#fff;
+         display:flex;flex-direction:column;}
+  .slide:last-child{page-break-after:auto;}
+
+  .kicker{display:inline-flex;align-items:center;gap:8px;color:var(--rausch);
+          font-weight:700;font-size:14pt;letter-spacing:.06em;text-transform:uppercase;}
+  .dot{width:10px;height:10px;border-radius:999px;background:var(--rausch);display:inline-block;}
+  h1{font-size:44pt;color:var(--ink);line-height:1.05;font-weight:800;letter-spacing:-.5px;}
+  h2{font-size:30pt;color:var(--ink);font-weight:800;line-height:1.1;letter-spacing:-.3px;}
+  .lead{font-size:16pt;color:var(--muted);line-height:1.4;}
+  .pageno{position:absolute;right:0.55in;bottom:0.45in;color:var(--muted);
+          font-size:12pt;font-weight:600;}
+  .brandbar{position:absolute;left:0;top:0;width:0.28in;height:100%;background:var(--rausch);}
+
+  /* Title slide */
+  .title{justify-content:center;background:
+     radial-gradient(1200px 500px at 88% -10%, #ffe6ec 0%, #fff 55%);}
+  .logo{width:1in;height:1in;border-radius:22px;background:var(--rausch);
+        display:flex;align-items:center;justify-content:center;margin-bottom:26px;}
+  .logo svg{width:54px;height:54px;}
+  .title .sub{font-size:19pt;color:var(--body);margin-top:14px;max-width:9.5in;line-height:1.35;}
+  .credits{margin-top:40px;display:flex;gap:40px;font-size:14pt;color:var(--muted);}
+  .credits b{display:block;color:var(--ink);font-size:15pt;font-weight:700;}
+  .repl{color:var(--rausch);}
+
+  /* Two-column body */
+  .row{display:flex;gap:0.7in;flex:1;align-items:center;margin-top:0.35in;}
+  .col{flex:1;}
+  .points{list-style:none;}
+  .points li{display:flex;gap:14px;align-items:flex-start;margin:18px 0;font-size:16.5pt;
+             color:var(--body);line-height:1.35;}
+  .points .ic{flex:0 0 42px;height:42px;border-radius:12px;background:#fff0f3;
+              display:flex;align-items:center;justify-content:center;font-size:20pt;}
+  .points b{color:var(--ink);}
+
+  /* Big visual panels */
+  .panel{border:1px solid var(--line);border-radius:20px;padding:0.5in;background:var(--soft);
+         height:100%;display:flex;flex-direction:column;justify-content:center;gap:18px;}
+  .statline{display:flex;align-items:baseline;gap:12px;}
+  .stat{font-size:40pt;font-weight:800;color:var(--rausch);line-height:1;}
+  .stat.small{font-size:30pt;color:var(--ink);}
+  .statcap{font-size:14pt;color:var(--muted);line-height:1.3;}
+
+  /* Feature chips */
+  .feat{display:flex;flex-wrap:wrap;gap:14px;margin-top:6px;}
+  .chip{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#fff;
+        display:flex;gap:12px;align-items:center;font-size:14.5pt;color:var(--ink);font-weight:600;
+        width:calc(50% - 7px);}
+  .chip .e{font-size:20pt;}
+
+  /* Horizontal workflow */
+  .flow{display:flex;align-items:stretch;gap:0;margin-top:0.4in;}
+  .step{flex:1;text-align:center;padding:0 10px;}
+  .bubble{width:74px;height:74px;border-radius:50%;margin:0 auto 14px;background:#fff;
+          border:2px solid var(--rausch);display:flex;align-items:center;justify-content:center;
+          font-size:30pt;}
+  .step .t{font-weight:700;color:var(--ink);font-size:14.5pt;}
+  .step .d{color:var(--muted);font-size:11.5pt;margin-top:4px;line-height:1.3;}
+  .conn{flex:0 0 46px;display:flex;align-items:flex-start;justify-content:center;
+        padding-top:26px;color:var(--rausch);font-size:24pt;}
+  .layline{display:flex;justify-content:center;gap:10px;margin-top:0.5in;flex-wrap:wrap;}
+  .lay{background:#fff;border:1px dashed var(--line);border-radius:999px;padding:8px 18px;
+       font-size:13pt;color:var(--muted);}
+  .lay b{color:var(--ink);}
+
+  /* Risk chips */
+  .risk{display:inline-block;padding:5px 16px;border-radius:999px;font-weight:700;font-size:14pt;}
+  .risk.low{background:#e7f6ef;color:var(--low);}
+  .risk.mod{background:#fdf1e3;color:var(--mod);}
+  .risk.high{background:#fdeaed;color:var(--high);}
+
+  /* Results grid */
+  .cards{display:flex;gap:16px;margin-top:0.35in;}
+  .rc{flex:1;border:1px solid var(--line);border-radius:18px;padding:22px;}
+  .rc .e{font-size:24pt;} .rc .h{font-weight:800;color:var(--ink);font-size:15pt;margin:8px 0 4px;}
+  .rc p{font-size:12.5pt;color:var(--muted);line-height:1.35;}
+  .demo{margin-top:auto;background:var(--deep);color:#fff;border-radius:18px;padding:24px 28px;
+        display:flex;align-items:center;gap:20px;}
+  .demo .e{font-size:30pt;}
+  .demo .cta{font-size:19pt;font-weight:700;line-height:1.3;}
+  .demo .cta span{color:#ff9db2;}
+
+  /* Speaker notes handout */
+  .notes{width:13.333in;min-height:7.5in;padding:0.7in 0.85in;background:#fff;}
+  .notes h2{margin-bottom:6px;}
+  .notes .n{border-left:3px solid var(--rausch);padding:6px 0 6px 16px;margin:16px 0;}
+  .notes .n .s{font-weight:700;color:var(--rausch);font-size:12pt;text-transform:uppercase;letter-spacing:.05em;}
+  .notes .n .h{font-weight:700;color:var(--ink);font-size:14pt;margin:2px 0 6px;}
+  .notes .n p{font-size:12.5pt;color:var(--body);line-height:1.5;}
+  .tagn{color:var(--muted);font-size:12pt;margin-bottom:10px;}
+</style>
+</head>
+<body>
+
+<!-- ===== SLIDE 1 — TITLE ===== -->
+<section class="slide title">
+  <div class="brandbar"></div>
+  <div class="logo">
+    <svg viewBox="0 0 24 24" fill="#fff"><path d="M12 21s-7-4.35-9.5-8.5C1 9 3 6 6 6c2 0 3 1 3 1 .8-1.2 2.4-2 4-2 3 0 4.5 3 3 6.5C19 16.65 12 21 12 21z"/></svg>
+  </div>
+  <div class="kicker"><span class="dot"></span> Final Project Defense</div>
+  <h1 style="margin-top:12px">AI-DP: AI-Based Disease<br>Prediction System</h1>
+  <div class="sub">An easy-to-use tool that screens patients for <b>diabetes</b> and
+  <b>heart disease</b> risk — helping health workers act early.</div>
+  <div class="credits">
+    <div><b class="repl">[Your Full Name]</b>Presenter</div>
+    <div><b class="repl">[Degree / Program]</b>Institution</div>
+    <div><b>Diabetes &amp; Heart Disease</b>Screening prototype</div>
+  </div>
+  <div class="pageno">1 / 5</div>
+</section>
+
+<!-- ===== SLIDE 2 — PROBLEM & MOTIVATION ===== -->
+<section class="slide">
+  <div class="brandbar"></div>
+  <div class="kicker"><span class="dot"></span> The Problem</div>
+  <h2 style="margin-top:10px">Chronic illness is often caught too late</h2>
+  <div class="row">
+    <div class="col">
+      <ul class="points">
+        <li><span class="ic">⏱️</span><div><b>Detected late.</b> Diabetes and heart disease often show no clear signs until they are advanced.</div></li>
+        <li><span class="ic">🏥</span><div><b>Stretched clinics.</b> Few specialists and long queues mean routine screening is limited.</div></li>
+        <li><span class="ic">📉</span><div><b>Missed cases cost lives.</b> A missed at-risk patient is the most harmful outcome.</div></li>
+      </ul>
+    </div>
+    <div class="col">
+      <div class="panel">
+        <div class="statline"><div class="stat">1 in 2</div></div>
+        <div class="statcap">adults with diabetes are estimated to be <b>undiagnosed</b> worldwide.</div>
+        <div class="statline" style="margin-top:8px"><div class="stat small">Earlier&nbsp;=&nbsp;better</div></div>
+        <div class="statcap">Early warning lets a health worker step in before a small problem becomes a serious one.</div>
+      </div>
+    </div>
+  </div>
+  <div class="pageno">2 / 5</div>
+</section>
+
+<!-- ===== SLIDE 3 — PROPOSED SOLUTION ===== -->
+<section class="slide">
+  <div class="brandbar"></div>
+  <div class="kicker"><span class="dot"></span> The Solution</div>
+  <h2 style="margin-top:10px">A simple app that turns basic health details into a clear risk report</h2>
+  <div class="row" style="align-items:stretch">
+    <div class="col">
+      <div class="feat">
+        <div class="chip"><span class="e">📝</span> Quick guided assessment form</div>
+        <div class="chip"><span class="e">🎯</span> Risk shown as Low / Moderate / High</div>
+        <div class="chip"><span class="e">💡</span> Explains the reasons behind each result</div>
+        <div class="chip"><span class="e">📄</span> Instant shareable PDF report</div>
+        <div class="chip"><span class="e">🤖</span> Built-in AI assistant for guidance</div>
+        <div class="chip"><span class="e">📶</span> Works even without internet</div>
+      </div>
+    </div>
+    <div class="col" style="max-width:4.4in">
+      <div class="panel" style="gap:22px;">
+        <div style="font-weight:800;color:var(--ink);font-size:15pt;">How it helps</div>
+        <div style="font-size:14.5pt;line-height:1.5;color:var(--body)">
+          It flags at-risk patients <b>earlier than a routine check-up</b>, in plain language
+          any health worker can act on — and it <b>advises, the clinician decides</b>.</div>
+        <div>
+          <span class="risk low">Low</span>
+          <span class="risk mod">Moderate</span>
+          <span class="risk high">High</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pageno">3 / 5</div>
+</section>
+
+<!-- ===== SLIDE 4 — HOW IT WORKS ===== -->
+<section class="slide">
+  <div class="brandbar"></div>
+  <div class="kicker"><span class="dot"></span> How It Works</div>
+  <h2 style="margin-top:10px">One simple journey, start to finish</h2>
+
+  <div class="flow">
+    <div class="step"><div class="bubble">🔐</div><div class="t">Sign in</div><div class="d">Health worker or patient logs in</div></div>
+    <div class="conn">→</div>
+    <div class="step"><div class="bubble">📝</div><div class="t">Enter details</div><div class="d">Age, vitals &amp; a few values</div></div>
+    <div class="conn">→</div>
+    <div class="step"><div class="bubble">⚙️</div><div class="t">System checks</div><div class="d">Model estimates the risk</div></div>
+    <div class="conn">→</div>
+    <div class="step"><div class="bubble">📊</div><div class="t">Risk report</div><div class="d">Level + reasons + advice</div></div>
+    <div class="conn">→</div>
+    <div class="step"><div class="bubble">✅</div><div class="t">Act &amp; follow up</div><div class="d">Clinician decides; history saved</div></div>
+  </div>
+
+  <div class="layline">
+    <div class="lay"><b>The App</b> — where people enter details &amp; read results</div>
+    <div class="lay"><b>The Model</b> — estimates risk &amp; the reasons</div>
+    <div class="lay"><b>The Records</b> — safely stores patients &amp; results</div>
+  </div>
+  <div class="lead" style="text-align:center;margin-top:0.35in;font-size:14pt">
+    The three parts work as one team — the app can even predict on its own when offline.</div>
+  <div class="pageno">4 / 5</div>
+</section>
+
+<!-- ===== SLIDE 5 — RESULTS & DEMO ===== -->
+<section class="slide">
+  <div class="brandbar"></div>
+  <div class="kicker"><span class="dot"></span> Results &amp; Demonstration</div>
+  <h2 style="margin-top:10px">Accurate, fast, and ready to use</h2>
+
+  <div class="cards">
+    <div class="rc"><div class="e">🎯</div><div class="h">Prioritises safety</div>
+      <p>Tuned to catch at-risk patients first — high recall, so fewer are missed.</p></div>
+    <div class="rc"><div class="e">⚡</div><div class="h">Results in ~1 second</div>
+      <p>Fast enough to use live during a consultation, online or offline.</p></div>
+    <div class="rc"><div class="e">🧭</div><div class="h">Clear &amp; explainable</div>
+      <p>Every result shows why — banded levels, not confusing numbers.</p></div>
+    <div class="rc"><div class="e">📱</div><div class="h">Real, working app</div>
+      <p>Installable Android app &amp; web, with genuine predictions — no mock-ups.</p></div>
+  </div>
+
+  <div class="demo">
+    <div class="e">▶️</div>
+    <div class="cta">Now, I will take you through the system and<br>
+      <span>demonstrate how it works.</span></div>
+  </div>
+  <div class="pageno">5 / 5</div>
+</section>
+
+<!-- ===== SPEAKER NOTES (handout — not part of the 5-slide deck) ===== -->
+<section class="notes">
+  <div class="kicker"><span class="dot"></span> Speaker Notes</div>
+  <h2 style="margin:8px 0 2px">What to say for each slide</h2>
+  <div class="tagn">A presenter handout — not shown to the audience. Aim for ~30–45 seconds per slide.</div>
+
+  <div class="n"><div class="s">Slide 1 · Title</div>
+    <div class="h">Introduce yourself and the project in one breath.</div>
+    <p>"Good morning. My name is [name], and my final project is AI-DP — an AI-based system
+    that screens patients for diabetes and heart-disease risk. In the next few minutes I'll
+    explain the problem it solves and how it works, then show it running live."</p></div>
+
+  <div class="n"><div class="s">Slide 2 · Problem &amp; Motivation</div>
+    <div class="h">Make the problem feel real and human.</div>
+    <p>"These two conditions often develop silently — many people don't know they're at risk
+    until it's serious. Clinics are busy and specialists are few, so routine screening is
+    limited. The worst outcome is missing someone who is genuinely at risk. That's the gap
+    my project addresses — giving health workers an early warning."</p></div>
+
+  <div class="n"><div class="s">Slide 3 · Proposed Solution</div>
+    <div class="h">Show it's simple and useful, not complicated.</div>
+    <p>"My solution is a simple app. A health worker enters a few basic details, and the app
+    returns an easy risk level — Low, Moderate or High — with the reasons behind it and a
+    plain-language recommendation. It also has an AI assistant and works offline. Crucially,
+    it advises — the clinician always makes the final decision."</p></div>
+
+  <div class="n"><div class="s">Slide 4 · How the System Works</div>
+    <div class="h">Walk the journey left to right, then the three parts.</div>
+    <p>"The journey is straightforward: sign in, enter details, the system checks the risk,
+    a report appears, and the health worker acts and follows up. Behind it, three parts work
+    as a team — the app people use, the model that estimates risk, and the records that store
+    everything. The app even predicts on its own when there's no internet."</p></div>
+
+  <div class="n"><div class="s">Slide 5 · Expected Results &amp; Demo</div>
+    <div class="h">State the wins, then hand over to the live demo confidently.</div>
+    <p>"In short: it's tuned to prioritise safety by catching at-risk patients first, returns
+    a result in about a second, explains every result clearly, and it's a real working app —
+    not a mock-up. With that context — now, I will take you through the system and demonstrate
+    how it works."</p></div>
+</section>
+
+</body>
+</html>
